@@ -22,42 +22,36 @@ public class Sorting17 {
         }
     }
 
-    static void Merge(int arr[], int left, int mid, int right) {
-        int n1 = mid - left + 1;
-        int n2 = right - mid;
-
-        int L[] = new int[n1];
-        int R[] = new int[n2];
-
-        for(int i=0;i<n1;i++) {
-            L[i] = arr[left + i];
-        }
-        for(int j=0;j<n2;j++) {
-            R[j] = arr[mid + 1 + j];
-        }
-
-        int i=0, j=0, k=left;
-        while(i < n1 && j < n2) {
-            if(L[i] <= R[j]) {
-                arr[k] = L[i];
-                i++;
+    static void Merge (int arr[],int low,int mid,int high) {
+        int left = low;
+        int right = mid + 1;
+        int temp[] = new int[high - low + 1];
+        int k=0;
+        while(left<=mid && right<=high) { 
+            if(arr[left]<=arr[right]) { 
+                temp[k]=arr[left];
+                left++;
             } else {
-                arr[k] = R[j];
-                j++;
+                temp[k]=arr[right]; 
+                right++;
             }
             k++;
         }
 
-        while(i < n1) {
-            arr[k] = L[i];
-            i++;
+        while(left<=mid) { 
+            temp[k]=arr[left];
+            left++;
             k++;
         }
 
-        while(j < n2) {
-            arr[k] = R[j];
-            j++;
+        while(right<=high) { 
+            temp[k]=arr[right];
+            right++;
             k++;
+        }
+
+        for(int i=low;i<=high;i++) {
+            arr[i]=temp[i-low];
         }
     }
 }
